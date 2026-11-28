@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0B0C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>주식회사 발로르 (VALLOR.INC) | 어떤 거친 현장에서도, 당신의 흔적과 안전은 지워지지 않습니다.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3F1EC;
+      --text-primary: #141413;
+      --text-secondary: #575652;
+      --text-muted: #82807A;
+      --accent-clay: #D97757;
+      --accent-clay-dark: #C25E3E;
+      --border-stone: #E5E2DC;
+      --border-stone-strong: #D4CFC5;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      width: 100%;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (max-width: 1279px) {
+      body {
+        padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    .font-editorial {
+      font-family: 'Noto Serif KR', Georgia, serif;
+    }
+
+    .page-view {
+      display: none;
+      animation: pageReveal 0.24s ease-out;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .editorial-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-stone);
+      border-radius: 16px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .editorial-card:hover {
+      border-color: var(--border-stone-strong);
+      box-shadow: 0 10px 28px rgba(20, 20, 19, 0.05);
+    }
+
+    .nav-btn.active {
+      color: #141413;
+      background-color: #EFECE6;
+      border-color: #DCD7CD;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .subtab-btn.active {
+      background-color: #141413;
+      color: #FAF9F6;
+      border-color: #141413;
+    }
+
+    input[type="range"] {
+      accent-color: #D97757;
+    }
+
+    /* 다크 블랙 배경 + 화이트 글씨 오프닝 슬라이드 인트로 */
+    #entranceIntroOverlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      z-index: 9999;
+      background-color: #0B0B0C;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+    }
+
+    #entranceIntroOverlay.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-slide-word {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .intro-slide-word.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .intro-slide-word.exit {
+      opacity: 0;
+      transform: translateY(-18px) scale(1.01);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#FAF9F6] text-[#141413]">
+
+  <!-- 접속 시 다크 블랙 배경 + 화이트 글씨 오프닝 인트로 -->
+  <div id="entranceIntroOverlay" role="dialog" aria-label="VALLOR.INC 오프닝 인트로">
+    <div class="absolute top-0 left-0 right-0 max-w-7xl mx-auto px-4 sm:px-10 h-16 sm:h-20 flex items-center justify-between pt-[env(safe-area-inset-top,0px)]">
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <svg class="w-6 h-7 sm:w-7 sm:h-8" viewBox="0 0 44 48" fill="none" aria-hidden="true">
+          <path d="M22 2L40 9V23C40 34.5 32.3 43.8 22 46C11.7 43.8 4 34.5 4 23V9L22 2Z" fill="#0B0B0C" stroke="#FFFFFF" stroke-width="3" />
+          <path d="M22 2L40 9V23C40 34.5 32.3 43.8 22 46" stroke="#D97757" stroke-width="3" />
+          <path d="M14 16L22 33L30 16" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="text-xs sm:text-sm font-extrabold tracking-widest text-white">VALLOR.INC</span>
+      </div>
+      <button type="button" onclick="finishEntranceIntro()" class="px-4 py-2 rounded-full text-xs font-semibold text-white/90 hover:text-white bg-white/10 active:bg-white/25 border border-white/25 transition">
+        건너뛰기 →
+      </button>
+    </div>
+
+    <div class="relative w-full max-w-4xl h-72 sm:h-80 px-4 flex items-center justify-center text-center">
+      <div id="intro-word-0" class="intro-slide-word px-4 w-full max-w-4xl mx-auto text-center">
+        <span class="text-[11px] sm:text-xs font-bold tracking-[0.25em] text-[#D97757] mb-2.5 sm:mb-3">01 / FIELD</span>
+        <p class="font-editorial text-4xl sm:text-7xl font-bold tracking-tight text-white">FIELD</p>
+        <p class="font-editorial text-xl sm:text-3xl font-bold tracking-tight text-white/95 mt-2 sm:mt-3">현장</p>
+        <p class="text-xs sm:text-base text-white/75 mt-2.5 sm:mt-3.5 break-keep">가장 치열하고 예측할 수 없는 최전선의 기록</p>
+      </div>
+
+      <div id="intro-word-1" class="intro-slide-word px-4 w-full max-w-4xl mx-auto text-center">
+        <span class="text-[11px] sm:text-xs font-bold tracking-[0.25em] text-[#D97757] mb-2.5 sm:mb-3">02 / SAFETY</span>
+        <p class="font-editorial text-4xl sm:text-7xl font-bold tracking-tight text-white">SAFETY</p>
+        <p class="font-editorial text-xl sm:text-3xl font-bold tracking-tight text-white/95 mt-2 sm:mt-3">안전</p>
+        <p class="text-xs sm:text-base text-white/75 mt-2.5 sm:mt-3.5 break-keep">200°C 초내열 방호와 72~120시간 조난 비콘의 보호</p>
+      </div>
+
+      <div id="intro-word-2" class="intro-slide-word px-4 w-full max-w-4xl mx-auto text-center">
+        <span class="text-[11px] sm:text-xs font-bold tracking-[0.25em] text-[#D97757] mb-2.5 sm:mb-3">03 / VISION</span>
+        <p class="font-editorial text-4xl sm:text-7xl font-bold tracking-tight text-white">VISION</p>
+        <p class="font-editorial text-xl sm:text-3xl font-bold tracking-tight text-white/95 mt-2 sm:mt-3">시선</p>
+        <p class="text-xs sm:text-base text-white/75 mt-2.5 sm:mt-3.5 break-keep">전방과 후방의 사각지대를 동시에 지우는 듀얼 아키텍처</p>
+      </div>
+
+      <div id="intro-word-3" class="intro-slide-word px-4 w-full max-w-4xl mx-auto text-center">
+        <span class="text-[11px] sm:text-xs font-bold tracking-[0.25em] text-[#D97757] mb-2.5 sm:mb-3">04 / CONNECTION</span>
+        <p class="font-editorial text-4xl sm:text-7xl font-bold tracking-tight text-white">CONNECTION</p>
+        <p class="font-editorial text-xl sm:text-3xl font-bold tracking-tight text-white/95 mt-2 sm:mt-3">연결</p>
+        <p class="text-xs sm:text-base text-white/75 mt-2.5 sm:mt-3.5 break-keep">현장의 모든 시선과 생명을 하나로 잇다</p>
+      </div>
+
+      <div id="intro-word-4" class="intro-slide-word px-4 w-full max-w-4xl mx-auto text-center">
+        <span class="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-[#D97757] mb-3 sm:mb-4">05 / VALLOR.INC MANIFESTO</span>
+        <p class="font-editorial text-lg sm:text-3xl md:text-4xl font-bold tracking-tight text-white leading-snug break-keep">
+          “In any harsh field, your trace and safety are never erased.”
+        </p>
+        <p class="font-editorial text-sm sm:text-2xl font-semibold text-white/90 mt-3.5 sm:mt-5 leading-relaxed break-keep">
+          “어떤 거친 현장에서도, 당신의 흔적과 안전은 지워지지 않습니다.”
+        </p>
+      </div>
+    </div>
+
+    <div class="absolute bottom-7 sm:bottom-12 flex flex-col items-center gap-3 px-4 w-full">
+      <div class="flex items-center gap-2.5" aria-hidden="true">
+        <span id="intro-dot-0" class="w-8 h-1 rounded-full bg-white transition-all duration-300"></span>
+        <span id="intro-dot-1" class="w-2.5 h-1 rounded-full bg-white/30 transition-all duration-300"></span>
+        <span id="intro-dot-2" class="w-2.5 h-1 rounded-full bg-white/30 transition-all duration-300"></span>
+        <span id="intro-dot-3" class="w-2.5 h-1 rounded-full bg-white/30 transition-all duration-300"></span>
+        <span id="intro-dot-4" class="w-2.5 h-1 rounded-full bg-white/30 transition-all duration-300"></span>
+      </div>
+      <div class="flex items-center justify-center gap-3">
+        <p class="text-[11px] font-medium text-white/60">
+          <span class="hidden sm:inline">마우스 스크롤</span><span class="sm:hidden">좌우 스와이프</span> 또는 3초 자동 전환
+        </p>
+        <button type="button" onclick="nextIntroStepManual()" class="sm:hidden px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/15 active:bg-white/25 text-white border border-white/25">
+          다음 →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 상단 네비게이션 바 -->
+  <header class="sticky top-0 z-40 border-b border-[#E5E2DC] bg-[#FAF9F6]/95 backdrop-blur-md pt-[env(safe-area-inset-top,0px)]">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-10">
+      <div class="flex items-center justify-between h-14 sm:h-20 gap-2">
+        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2 sm:gap-3 text-left group focus:outline-none min-w-0">
+          <svg class="w-7 h-8 sm:w-9 sm:h-10 shrink-0" viewBox="0 0 44 48" fill="none" aria-hidden="true">
+            <path d="M22 2L40 9V23C40 34.5 32.3 43.8 22 46C11.7 43.8 4 34.5 4 23V9L22 2Z" fill="#FFFFFF" stroke="#141413" stroke-width="3" />
+            <path d="M22 2L40 9V23C40 34.5 32.3 43.8 22 46" stroke="#D97757" stroke-width="3" />
+            <path d="M14 16L22 33L30 16" stroke="#141413" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <span class="text-sm sm:text-lg font-extrabold tracking-tight text-[#141413] truncate">VALLOR.INC</span>
+              <span class="inline-block text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#F3F1EC] text-[#575652] border border-[#E5E2DC] shrink-0">주식회사 발로르</span>
+            </div>
+            <p class="hidden sm:block text-xs text-[#575652] truncate">어떤 거친 현장에서도, 당신의 흔적과 안전은 지워지지 않습니다.</p>
+          </div>
+        </button>
+
+        <!-- 데스크톱 9페이지 내비게이션 -->
+        <nav aria-label="주요 페이지 탐색" class="hidden xl:flex items-center gap-1 whitespace-nowrap">
+          <button type="button" data-page="home" onclick="navigateTo('home')" class="nav-btn active px-2.5 py-2 rounded-lg text-sm font-semibold text-[#575652] border border-transparent hover:text-[#141413] hover:bg-[#F3F1EC] transition whitespace-nowrap">
+            홈
+          </button>
+          <button type="button" data-page="series" onclick="navigateTo('series')" class="nav-btn px-2.5 py-2 rounded-lg text-sm font-semibold text-[#575652] border border-transparent hover:text-[#141413] hover:bg-[#F3F1EC] transition whitespace-nowrap">
+            IRON 시리즈
+          </button>
+          <button type="button" data-page="briefcase" onclick="navigateTo('briefcase')" class="nav-btn px-2.5 py-2 rounded-lg text-sm font-semibold text-[#575652] border border-transparent hover:text-[#141413] hover:bg-[#F3F1EC] transition whitespace-nowrap">
+            브리프케이스
+          </button>
+          <button type="button" data-page="harness" onclick="navigateTo('harness')" class="nav-btn px-2.5 py-2 rounded-lg text-sm font-semibold text-[#575652] border border-transparent hover:text-[#141413] hover:bg-[#F3F1EC] transition whitespace-nowrap">
+            하네스 &amp; 현장 장착
+          </button>
+          <button type="button" data-page="safetylaw" onclick="navigateTo('safetylaw')" class="nav-btn px-2.5 py-2 rounded-lg text-sm font-semibold text-[#575652] border border-transparent hover:text-[#141413] hover:bg-[#F3F1EC] transition whitespace-nowrap">
+            중대재해 &amp; 산안법
+          </button>
+          <button type="button" data-page="pricing" onclick="navigateTo('pricing')" class="nav-btn px-2.5 py-2 rounded-lg text-sm font-semibold text-[#575652] border border-transparent hover:text-[#141413] hover:bg-[#F3F1EC] transition whitespace-nowrap">
+            도입 단가 &amp; TCO
+          </button>
+          <button type="button" data-page="roadmap" onclick="navigateTo('roadmap')" class="nav-btn px-2.5 py-2 rounded-lg text-sm font-semibold text-[#575652] border border-transparent hover:text-[#141413] hover:bg-[#F3F1EC] transition whitespace-nowrap">
+            로드맵
+          </button>
+          <button type="button" data-page="diagnostics" onclick="navigateTo('diagnostics')" class="nav-btn px-2.5 py-2 rounded-lg text-sm font-semibold text-[#575652] border border-transparent hover:text-[#141413] hover:bg-[#F3F1EC] transition whitespace-nowrap">
+            장비 점검 · 레포트
+          </button>
+          <button type="button" data-page="inquiry" onclick="navigateTo('inquiry')" class="nav-btn px-2.5 py-2 rounded-lg text-sm font-semibold text-[#575652] border border-transparent hover:text-[#141413] hover:bg-[#F3F1EC] transition whitespace-nowrap">
+            도입 문의
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 whitespace-nowrap">
+          <button type="button" onclick="navigateTo('diagnostics')" class="hidden sm:inline-flex px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white hover:bg-[#F3F1EC] text-[#141413] border border-[#D4CFC5] transition whitespace-nowrap">
+            장비 점검
+          </button>
+          <button type="button" onclick="navigateTo('inquiry')" class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#D97757] hover:bg-[#C25E3E] text-white transition whitespace-nowrap">
+            도입 문의
+          </button>
+          <button type="button" id="mobileMenuToggle" onclick="toggleMobileMenu()" aria-label="전체 메뉴 열기" class="xl:hidden p-2.5 rounded-lg bg-white border border-[#E5E2DC] text-[#141413] active:bg-[#F3F1EC]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 모바일 가로 스와이프 퀵 페이지 탭바 -->
+      <nav aria-label="모바일 빠른 페이지 이동" class="xl:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2 border-t border-[#E5E2DC]/80 -mx-3.5 px-3.5 sm:-mx-6 sm:px-6">
+        <button type="button" data-page="home" onclick="navigateTo('home')" class="nav-btn active shrink-0 px-3.5 py-2 rounded-full text-xs font-bold text-[#575652] bg-white border border-[#E5E2DC] transition">
+          홈
+        </button>
+        <button type="button" data-page="series" onclick="navigateTo('series')" class="nav-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-bold text-[#575652] bg-white border border-[#E5E2DC] transition">
+          IRON 시리즈
+        </button>
+        <button type="button" data-page="briefcase" onclick="navigateTo('briefcase')" class="nav-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-bold text-[#575652] bg-white border border-[#E5E2DC] transition">
+          브리프케이스
+        </button>
+        <button type="button" data-page="harness" onclick="navigateTo('harness')" class="nav-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-bold text-[#575652] bg-white border border-[#E5E2DC] transition">
+          하네스
+        </button>
+        <button type="button" data-page="safetylaw" onclick="navigateTo('safetylaw')" class="nav-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-bold text-[#575652] bg-white border border-[#E5E2DC] transition">
+          중대재해 &amp; 산안법
+        </button>
+        <button type="button" data-page="pricing" onclick="navigateTo('pricing')" class="nav-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-bold text-[#575652] bg-white border border-[#E5E2DC] transition">
+          단가 · TCO
+        </button>
+        <button type="button" data-page="roadmap" onclick="navigateTo('roadmap')" class="nav-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-bold text-[#575652] bg-white border border-[#E5E2DC] transition">
+          로드맵
+        </button>
+        <button type="button" data-page="diagnostics" onclick="navigateTo('diagnostics')" class="nav-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-bold text-[#575652] bg-white border border-[#E5E2DC] transition">
+          장비 점검
+        </button>
+        <button type="button" data-page="inquiry" onclick="navigateTo('inquiry')" class="nav-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-bold text-[#575652] bg-white border border-[#E5E2DC] transition">
+          도입 문의
+        </button>
+      </nav>
+
+      <!-- 모바일 드롭다운 메뉴 -->
+      <div id="mobileNavDrawer" class="hidden xl:hidden pb-4 pt-2 border-t border-[#E5E2DC] space-y-1">
+        <button type="button" data-page="home" onclick="navigateTo('home'); closeMobileMenu();" class="nav-btn active w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-[#141413]">01 · 홈</button>
+        <button type="button" data-page="series" onclick="navigateTo('series'); closeMobileMenu();" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-[#575652]">02 · IRON 시리즈 (PRO · STANDARD · BEACON)</button>
+        <button type="button" data-page="briefcase" onclick="navigateTo('briefcase'); closeMobileMenu();" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-[#575652]">03 · 브리프케이스 하드 케이스</button>
+        <button type="button" data-page="harness" onclick="navigateTo('harness'); closeMobileMenu();" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-[#575652]">04 · 하네스 &amp; 현장 장착</button>
+        <button type="button" data-page="safetylaw" onclick="navigateTo('safetylaw'); closeMobileMenu();" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-[#575652]">05 · 중대재해 &amp; 산안법</button>
+        <button type="button" data-page="pricing" onclick="navigateTo('pricing'); closeMobileMenu();" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-[#575652]">06 · 도입 단가 &amp; TCO</button>
+        <button type="button" data-page="roadmap" onclick="navigateTo('roadmap'); closeMobileMenu();" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-[#575652]">07 · 로드맵</button>
+        <button type="button" data-page="diagnostics" onclick="navigateTo('diagnostics'); closeMobileMenu();" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-[#575652]">08 · 장비 점검 · 레포트</button>
+        <button type="button" data-page="inquiry" onclick="navigateTo('inquiry'); closeMobileMenu();" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-[#575652]">09 · 도입 문의</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+
+    <!-- ========================================================= -->
+    <!-- PAGE 1: HOME                                              -->
+    <!-- ========================================================= -->
+    <section id="page-home" class="page-view active">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-16 lg:py-20 space-y-12 sm:space-y-20">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E5E2DC] text-xs sm:text-sm font-medium text-[#575652]">
+              <span class="w-2 h-2 rounded-full bg-[#D97757]"></span>
+              <span>주식회사 발로르 (VALLOR.INC)</span>
+            </div>
+
+            <h1 class="font-editorial text-2xl sm:text-5xl lg:text-[50px] font-bold tracking-tight text-[#141413] leading-[1.24] break-keep">
+              어떤 거친 현장에서도,<br />
+              당신의 흔적과 안전은<br />
+              <span class="text-[#D97757]">지워지지 않습니다.</span>
+            </h1>
+
+            <p class="text-sm sm:text-lg text-[#575652] max-w-2xl leading-relaxed break-keep">
+              주식회사 발로르는 화재·재난·치안·건설 현장의 사각지대와 배터리 노후 문제를 해결하기 위해 설계된
+              <strong class="text-[#141413] font-semibold">IRON SERIES</strong>(IRON PRO · IRON STANDARD · IRON BEACON) 전·후방 듀얼 바디캠과
+              약정 주기 분리형 배터리 순환 시스템을 제공합니다.
+            </p>
+
+            <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
+              <button type="button" onclick="navigateTo('series')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold bg-[#141413] hover:bg-[#2B2B28] text-[#FAF9F6] text-center transition">
+                IRON 시리즈 자세히 보기 →
+              </button>
+              <button type="button" onclick="navigateTo('briefcase')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold bg-white hover:bg-[#F3F1EC] text-[#141413] border border-[#D4CFC5] text-center transition">
+                브리프케이스 보기 →
+              </button>
+              <button type="button" onclick="navigateTo('diagnostics')" class="w-full sm:w-auto px-5 py-3.5 rounded-xl text-sm sm:text-base font-bold bg-[#F3F1EC] hover:bg-[#E5E2DC] text-[#141413] text-center transition">
+                장비 자가 점검
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="editorial-card p-4 sm:p-7 space-y-4 sm:space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E2DC] pb-3.5">
+                <div>
+                  <span class="text-xs font-extrabold tracking-wide text-[#141413]">IRON PRO LIVE FINISH</span>
+                  <p id="homeColorStatusText" class="text-[11px] font-semibold text-[#575652] mt-0.5">선택 컬러: TACTICAL BLACK (#1F242D)</p>
+                </div>
+                <div class="inline-flex rounded-xl bg-[#F3F1EC] p-1 border border-[#E5E2DC]" role="group" aria-label="IRON PRO 컬러 선택">
+                  <button type="button" data-pro-color="black" onclick="setProColor('black')" class="pro-color-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#141413] text-white transition flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#1F242D] border border-white/50"></span>
+                    BLACK
+                  </button>
+                  <button type="button" data-pro-color="tan" onclick="setProColor('tan')" class="pro-color-btn px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#575652] hover:text-[#141413] transition flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#A1886B] border border-[#5C4B38]/40"></span>
+                    TAN
+                  </button>
+                </div>
+              </div>
+
+              <div id="homeStudioStage" class="rounded-xl bg-[#F3F1EC] border border-[#E5E2DC] p-3 sm:p-4 transition-colors duration-300">
+                <div class="relative overflow-hidden rounded-lg bg-[#141413] aspect-[4/3] flex items-center justify-center">
+                  <img
+                    id="homeProProductImg"
+                    src="iron-pro-black.jpg"
+                    alt="VALLOR IRON PRO 바디캠"
+                    class="w-full h-full object-contain transition-all duration-300"
+                  />
+                  <span id="homeProImgBadge" class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-bold">
+                    IRON PRO · TACTICAL BLACK
+                  </span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 sm:gap-3 text-center">
+                <div class="rounded-xl bg-[#FAF9F6] p-2.5 sm:p-3 border border-[#E5E2DC]">
+                  <p class="text-[11px] text-[#575652]">초내열 방호</p>
+                  <p class="text-xs sm:text-sm font-extrabold text-[#141413] mt-0.5">200°C · IP68</p>
+                </div>
+                <div class="rounded-xl bg-[#FAF9F6] p-2.5 sm:p-3 border border-[#E5E2DC]">
+                  <p class="text-[11px] text-[#575652]">세트 기본 지급</p>
+                  <p class="text-xs sm:text-sm font-extrabold text-[#D97757] mt-0.5">BEACON 포함</p>
+                </div>
+                <div class="rounded-xl bg-[#FAF9F6] p-2.5 sm:p-3 border border-[#E5E2DC]">
+                  <p class="text-[11px] text-[#575652]">충전 규격</p>
+                  <p class="text-xs sm:text-sm font-extrabold text-[#141413] mt-0.5">USB Type-C</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 인터랙티브 전·후방 320° 듀얼 채증 vs 기존 단일 바디캠(130°) 비교 시뮬레이터 -->
+        <div class="editorial-card p-5 sm:p-8 space-y-6 bg-white">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#E5E2DC] pb-4">
+            <div>
+              <p class="text-xs font-extrabold text-[#D97757]">INTERACTIVE FIELD SIMULATION</p>
+              <h2 class="font-editorial text-lg sm:text-2xl font-bold text-[#141413] mt-1">전·후방 320° 듀얼 채증 &amp; GPS · 비콘 · 경고 비프음 실시간 비교</h2>
+            </div>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="시뮬레이션 모드 전환">
+              <button type="button" id="simModeDualBtn" onclick="setFieldSimMode('dual')" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-[#141413] text-white transition">
+                VALLOR 전·후방 듀얼 (320°)
+              </button>
+              <button type="button" id="simModeSingleBtn" onclick="setFieldSimMode('single')" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-[#F3F1EC] text-[#575652] hover:text-[#141413] transition">
+                기존 단일 바디캠 (130°)
+              </button>
+              <button type="button" id="simModeNightBtn" onclick="setFieldSimMode('night')" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-[#FDF4F0] text-[#D97757] border border-[#D97757]/40 transition">
+                야간·연기 500m 경광 시인성
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
+            <div class="lg:col-span-6 rounded-2xl bg-[#141413] p-3 sm:p-6 border border-[#2B2B28] overflow-hidden">
+              <svg id="fieldSimSvg" viewBox="0 0 520 260" class="w-full h-auto max-w-full block" role="img" aria-label="전후방 듀얼 화각 및 경광 시인성 시뮬레이션">
+                <rect x="0" y="0" width="520" height="260" rx="12" fill="#141413" />
+                <circle cx="260" cy="130" r="45" fill="none" stroke="#2B2B28" stroke-dasharray="4 4" />
+                <circle cx="260" cy="130" r="85" fill="none" stroke="#2B2B28" stroke-dasharray="4 4" />
+                <circle cx="260" cy="130" r="118" fill="none" stroke="#2B2B28" stroke-dasharray="4 4" />
+
+                <path id="simFrontCone" d="M260,130 L165,22 A135,135 0 0,1 355,22 Z" fill="rgba(217, 119, 87, 0.34)" stroke="#D97757" stroke-width="1.5" />
+                <path id="simRearCone" d="M260,130 L165,238 A135,135 0 0,0 355,238 Z" fill="rgba(217, 119, 87, 0.28)" stroke="#D97757" stroke-width="1.5" />
+                <circle id="simBeaconWave1" cx="260" cy="130" r="68" fill="none" stroke="#FDBA74" stroke-width="2" opacity="0.25" />
+                <circle id="simBeaconWave2" cx="260" cy="130" r="105" fill="none" stroke="#FDBA74" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.2" />
+
+                <circle cx="260" cy="130" r="14" fill="#FFFFFF" stroke="#D97757" stroke-width="3" />
+                <text x="260" y="134" text-anchor="middle" fill="#141413" font-size="10" font-weight="800">대원</text>
+
+                <rect x="218" y="28" width="84" height="22" rx="6" fill="#1F242D" stroke="#D97757" />
+                <text x="260" y="43" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">전방 주간 15~50m</text>
+
+                <rect id="simRearBadgeBg" x="190" y="210" width="140" height="22" rx="6" fill="#1F242D" stroke="#D97757" />
+                <text id="simRearBadgeText" x="260" y="225" text-anchor="middle" fill="#FDBA74" font-size="10" font-weight="700">후방 100% + GPS·비콘</text>
+              </svg>
+            </div>
+
+            <div class="lg:col-span-6 space-y-3.5">
+              <span id="simStatusChip" class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-[#FDF4F0] text-[#D97757]">
+                MODE 01 · VALLOR 전·후방 듀얼 + 생존 비콘 패키지
+              </span>
+              <h3 id="simStatusTitle" class="text-lg sm:text-xl font-extrabold text-[#141413] break-keep">
+                전·후방 320° 사각지대 제로 + GPS 위치 송출 · 95dB 경고 비프음 통합 방호
+              </h3>
+              <p id="simStatusDesc" class="text-sm text-[#575652] leading-relaxed break-keep">
+                전면·후면 듀얼 바디캠(320° 커버)과 전용 IRON BEACON이 결합되어 등 뒤 중장비 접근까지 빈틈없이 채증합니다. 매몰·쓰러짐·유해가스 감지 시 GPS 위치 좌표와 72~120시간 조난 신호, 95~100dB 고음압 비프음을 즉시 발신해 골든타임 내 구조를 보장합니다.
+              </p>
+
+              <div class="grid grid-cols-2 gap-2 sm:gap-2.5 pt-1 text-xs">
+                <div class="p-2.5 sm:p-3 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC]">
+                  <p class="text-[10px] sm:text-[11px] font-bold text-[#82807A]">촬영 화각 커버</p>
+                  <p id="simSpecAngle" class="text-xs sm:text-sm font-extrabold text-[#141413] mt-0.5">전·후방 320° 듀얼 채증</p>
+                </div>
+                <div class="p-2.5 sm:p-3 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC]">
+                  <p class="text-[10px] sm:text-[11px] font-bold text-[#82807A]">GPS · 조난 비콘</p>
+                  <p id="simSpecGps" class="text-xs sm:text-sm font-extrabold text-[#D97757] mt-0.5">GPS + 72~120H 비콘 송출</p>
+                </div>
+                <div class="p-2.5 sm:p-3 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC]">
+                  <p class="text-[10px] sm:text-[11px] font-bold text-[#82807A]">경고 비프음(dB)</p>
+                  <p id="simSpecBeep" class="text-xs sm:text-sm font-extrabold text-[#141413] mt-0.5">95~100dB 고음압 경보</p>
+                </div>
+                <div class="p-2.5 sm:p-3 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC]">
+                  <p class="text-[10px] sm:text-[11px] font-bold text-[#82807A]">내열 방호 · 보안</p>
+                  <p id="simSpecSec" class="text-xs sm:text-sm font-extrabold text-[#141413] mt-0.5">200°C 방호 · AES-256 봉인</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 2: IRON 시리즈 (PRO · STANDARD · BEACON 전용 창)       -->
+    <!-- ========================================================= -->
+    <section id="page-series" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-16 space-y-12 sm:space-y-14">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E5E2DC] pb-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#D97757]">02 · IRON SERIES LINEUP</p>
+            <h1 class="font-editorial text-2xl sm:text-4xl font-bold text-[#141413] mt-1">IRON 시리즈</h1>
+            <p class="text-sm sm:text-base text-[#575652] mt-2 max-w-3xl break-keep">
+              현장 특성에 따라 선택하는 플래그십 <strong>IRON PRO</strong>(BLACK · TAN), 고시인성 산업 표준 <strong>IRON STANDARD</strong>(세이프티 오렌지), 그리고 작업자 전원을 보호하는 <strong>IRON BEACON</strong> 3대 라인업입니다.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-series-tab="all" onclick="switchSeriesTab('all')" class="subtab-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold border border-[#D4CFC5] transition">
+              전체 라인업
+            </button>
+            <button type="button" data-series-tab="pro" onclick="switchSeriesTab('pro')" class="subtab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold border border-[#D4CFC5] text-[#141413] bg-white transition">
+              IRON PRO
+            </button>
+            <button type="button" data-series-tab="std" onclick="switchSeriesTab('std')" class="subtab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold border border-[#D4CFC5] text-[#141413] bg-white transition">
+              IRON STANDARD
+            </button>
+            <button type="button" data-series-tab="beacon" onclick="switchSeriesTab('beacon')" class="subtab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold border border-[#D4CFC5] text-[#141413] bg-white transition">
+              IRON BEACON
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. IRON PRO & IRON STANDARD 비교 그리드 -->
+        <div id="series-models-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-start">
+          <!-- IRON PRO -->
+          <div id="series-pro-card" class="editorial-card p-5 sm:p-8 space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-extrabold text-[#D97757]">FLAGSHIP · 소방 · 경찰 · 전술 · 특수구조</span>
+                <h2 class="text-xl sm:text-3xl font-extrabold text-[#141413] mt-1">IRON PRO</h2>
+                <p id="seriesProFinishLabel" class="text-xs font-bold text-[#575652] mt-1">ACTIVE FINISH: TACTICAL BLACK (#1F242D)</p>
+              </div>
+              <div class="inline-flex rounded-xl bg-[#F3F1EC] p-1 border border-[#E5E2DC]">
+                <button type="button" data-pro-color="black" onclick="setProColor('black')" class="pro-color-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#141413] text-white transition flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#1F242D] border border-white/50"></span>BLACK
+                </button>
+                <button type="button" data-pro-color="tan" onclick="setProColor('tan')" class="pro-color-btn px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#575652] hover:text-[#141413] transition flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#A1886B] border border-[#5C4B38]/40"></span>TAN
+                </button>
+              </div>
+            </div>
+
+            <div id="seriesProStage" class="rounded-xl bg-[#F3F1EC] border border-[#E5E2DC] p-3 sm:p-4">
+              <div class="overflow-hidden rounded-lg bg-[#141413] aspect-[4/3] flex items-center justify-center">
+                <img
+                  id="seriesProProductImg"
+                  src="iron-pro-black.jpg"
+                  alt="VALLOR IRON PRO 바디캠"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+            </div>
+
+            <div class="divide-y divide-[#E5E2DC] text-xs sm:text-sm">
+              <div class="py-2.5 flex justify-between gap-3"><span class="font-bold text-[#575652] shrink-0">전방 경광바</span><span class="font-semibold text-right">고휘도 레드·블루(Red &amp; Blue) 전술 경광바</span></div>
+              <div class="py-2.5 flex justify-between gap-3"><span class="font-bold text-[#575652] shrink-0">내열 · 방수</span><span class="font-bold text-[#D97757] text-right">200°C 초내열(UL94 V-0) · IP68 방진·방수</span></div>
+              <div class="py-2.5 flex justify-between gap-3"><span class="font-bold text-[#575652] shrink-0">조난 비콘</span><span class="font-semibold text-right">매몰·무동작 감지 시 독립 전원 72시간 조난 송출</span></div>
+              <div class="py-2.5 flex justify-between gap-3"><span class="font-bold text-[#575652] shrink-0">표준 도입가</span><span class="font-extrabold text-right">일시불 170만 원 / 5년 렌탈 월 55,900원 (BEACON 포함)</span></div>
+            </div>
+          </div>
+
+          <!-- IRON STANDARD -->
+          <div id="series-std-card" class="editorial-card p-5 sm:p-8 space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-extrabold text-[#D97757]">INDUSTRIAL STANDARD · 건설 · 플랜트 · 지자체</span>
+                <h2 class="text-xl sm:text-3xl font-extrabold text-[#141413] mt-1">IRON STANDARD</h2>
+                <p class="text-xs font-bold text-[#575652] mt-1">SAFETY ORANGE (#D97757) · 고휘도 화이트 경광바</p>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#FDF4F0] text-[#D97757] border border-[#D97757]/40">
+                세이프티 오렌지 단일 컬러
+              </span>
+            </div>
+
+            <div class="rounded-xl bg-[#F3F1EC] border border-[#E5E2DC] p-3 sm:p-4">
+              <div class="overflow-hidden rounded-lg bg-[#141413] aspect-[4/3] flex items-center justify-center">
+                <img
+                  src="iron-std.jpg"
+                  alt="VALLOR IRON STANDARD 바디캠"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+            </div>
+
+            <div class="divide-y divide-[#E5E2DC] text-xs sm:text-sm">
+              <div class="py-2.5 flex justify-between gap-3"><span class="font-bold text-[#575652] shrink-0">전방 경광바</span><span class="font-bold text-[#D97757] text-right">고휘도 화이트 경광바 · 야간·터널 300~500m 시인성</span></div>
+              <div class="py-2.5 flex justify-between gap-3"><span class="font-bold text-[#575652] shrink-0">내열 · 방수</span><span class="font-semibold text-right">200°C 초내열(UL94 V-0) 단열 격벽 · IP68 방수</span></div>
+              <div class="py-2.5 flex justify-between gap-3"><span class="font-bold text-[#575652] shrink-0">조난 비콘</span><span class="font-semibold text-right">추락·매몰 충격 후 무동작 감지 시 72시간 조난 송출</span></div>
+              <div class="py-2.5 flex justify-between gap-3"><span class="font-bold text-[#575652] shrink-0">표준 도입가</span><span class="font-extrabold text-right">일시불 150만 원 / 5년 렌탈 월 45,900원 (BEACON 포함)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. IRON BEACON 전용 섹션 -->
+        <div id="series-beacon-section" class="editorial-card p-5 sm:p-8 space-y-6 bg-white border-2 border-[#D97757]/40">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#E5E2DC] pb-4">
+            <div>
+              <span class="text-xs font-extrabold text-[#D97757]">ULTRA-LIGHT SURVIVAL &amp; GAS SAFETY BEACON</span>
+              <h2 class="font-editorial text-xl sm:text-3xl font-bold text-[#141413] mt-1">IRON BEACON · 초경량 안전 · 조난 · 유해가스 통합 비콘</h2>
+            </div>
+            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#FDF4F0] text-[#D97757] border border-[#D97757]/30 self-start md:self-auto">
+              브리프케이스 세트 기본 지급 · 추가 인원 별도 도입 가능
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-5 rounded-xl bg-[#141413] p-4 border border-[#2B2B28]">
+              <div class="overflow-hidden rounded-lg aspect-[4/3] flex items-center justify-center bg-[#0F1012]">
+                <img
+                  src="beacon-tag.jpg"
+                  alt="VALLOR IRON BEACON 초경량 안전 조난 비콘"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-4">
+              <h3 class="text-lg sm:text-xl font-extrabold text-[#141413] break-keep">
+                바디캠 미착용 일반 작업자까지 전 인원의 생명을 지키는 초경량 웨어러블 비콘
+              </h3>
+              <p class="text-sm text-[#575652] leading-relaxed break-keep">
+                안전모·안전조끼에 클립으로 즉시 체결하는 초경량(58g) 생존 비콘입니다. 추락·매몰·무동작과 밀폐공간 복합 유해가스를 실시간 감지하며, 위험 유형에 따라 서로 다른 95~100dB 고음압 피에조 사이렌과 최대 120시간 연속 조난 위치 신호를 송출합니다.
+              </p>
+              <div class="p-4 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-extrabold text-[#141413]">실시간 95~100dB 상황별 피에조 경고음 시연 (2종 분리)</p>
+                    <p id="beaconAudioStatus" class="text-[11px] font-semibold text-[#575652]">현장에서 즉각 구분되도록 [조난·매몰]과 [유해가스·산소결핍] 경보 패턴을 완전히 분리했습니다.</p>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button type="button" id="beaconSosBtn" onclick="playBeaconAlarm('sos')" class="px-4 py-3 rounded-xl text-xs font-extrabold bg-[#141413] hover:bg-[#2B2B28] text-white transition flex items-center justify-center gap-2">
+                    <span>🚨 조난 · 맨다운 경보음 (SOS) ▶</span>
+                  </button>
+                  <button type="button" id="beaconGasBtn" onclick="playBeaconAlarm('gas')" class="px-4 py-3 rounded-xl text-xs font-extrabold bg-[#D97757] hover:bg-[#C25E3E] text-white transition flex items-center justify-center gap-2">
+                    <span>☣️ 유해가스 · 산소결핍 경보음 ▶</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3열 x 2행 풀-와이드 특장점 그리드 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] space-y-1">
+              <p class="text-xs font-extrabold text-[#D97757]">01 · 120시간 연속 조난 비콘</p>
+              <p class="font-bold text-sm text-[#141413]">매몰·실종 골든타임 생존 신호</p>
+              <p class="text-xs text-[#575652]">저전력 RF·BLE 비콘 펄스로 붕괴·매몰 시 최대 120시간 구조대 위치 탐색 지원</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] space-y-1">
+              <p class="text-xs font-extrabold text-[#D97757]">02 · 맨다운(Man-Down) 충격 감지</p>
+              <p class="font-bold text-sm text-[#141413]">추락·실신 후 15초 무동작 자동 발신</p>
+              <p class="text-xs text-[#575652]">3축 가속도 센서가 급격한 추락과 의식 상실을 감지해 수동 조작 없이 자동 경보</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] space-y-1">
+              <p class="text-xs font-extrabold text-[#D97757]">03 · 밀폐공간 유해가스·산소 감지</p>
+              <p class="font-bold text-sm text-[#141413]">일산화탄소(CO)·황화수소·산소결핍 경보</p>
+              <p class="text-xs text-[#575652]">맨홀·터널·탱크 내부 작업 시 질식·중독 위험 수치를 즉시 감지해 95dB 경고음 작동</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] space-y-1">
+              <p class="text-xs font-extrabold text-[#D97757]">04 · 95~100dB 고음압 &amp; 스트로보 LED</p>
+              <p class="font-bold text-sm text-[#141413]">소음·암흑·연기 속 즉시 위치 식별</p>
+              <p class="text-xs text-[#575652]">중장비 가동 소음을 뚫는 고음압 부저와 고휘도 오렌지 스트로보 섬광 동시 출력</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] space-y-1">
+              <p class="text-xs font-extrabold text-[#D97757]">05 · 58g 초경량 &amp; 200°C 난연 · IP68</p>
+              <p class="font-bold text-sm text-[#141413]">안전모·안전조끼 원터치 클립 체결</p>
+              <p class="text-xs text-[#575652]">작업 피로도가 없는 58g 초경량 설계와 UL94 V-0 난연·IP68 방수 내구성 확보</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] space-y-1">
+              <p class="text-xs font-extrabold text-[#D97757]">06 · USB Type-C 직결 충전</p>
+              <p class="font-bold text-sm text-[#141413]">전용 크래들 없이 범용 케이블 충전</p>
+              <p class="text-xs text-[#575652]">IRON 바디캠과 동일한 USB-C 케이블로 간편 충전하며 1회 완충 시 30일 대기</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 3: 브리프케이스 독립 전용 창                          -->
+    <!-- ========================================================= -->
+    <section id="page-briefcase" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-16 space-y-12">
+
+        <div class="border-b border-[#E5E2DC] pb-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#D97757]">03 · HARD BRIEFCASE SYSTEM</p>
+          <h1 class="font-editorial text-2xl sm:text-4xl font-bold text-[#141413] mt-1">VALLOR 전용 하드 브리프케이스</h1>
+          <p class="text-sm sm:text-base text-[#575652] mt-2 max-w-3xl break-keep">
+            출동·현장 투입 시 <strong>전·후방 듀얼 바디캠(2대) + 하네스 + USB-C 충전선 + IRON BEACON</strong> 1세트 전체를 충격·침수로부터 완벽히 보호하여 일체 수납하는 전용 하드 브리프케이스입니다.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+          <!-- 1. IRON PRO 전용 블랙 브리프케이스 -->
+          <div class="editorial-card p-5 sm:p-8 space-y-5 bg-[#141413] text-white border-[#2B2B28]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold px-3 py-1 rounded-md bg-white/10 text-[#FDBA74]">FLAGSHIP ARMOR CASE</span>
+              <span class="text-xs font-bold text-white/70">TACTICAL MATTE BLACK</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">VALLOR IRON PRO 브리프케이스</h2>
+
+            <div class="rounded-xl overflow-hidden bg-[#0B0B0C] border border-white/15 aspect-[4/5] flex items-center justify-center">
+              <img
+                src="briefcase-pro.jpg"
+                alt="VALLOR IRON PRO 블랙 하드 브리프케이스"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <ul class="space-y-2 text-xs sm:text-sm text-white/80">
+              <li>• <strong class="text-white">외장 컬러:</strong> 매트 택티컬 블랙 고강도 폴리머 하우징 · 양각 VALLOR 방패 엠블럼</li>
+              <li>• <strong class="text-white">적용 직군:</strong> 소방청 특수구조대 · 경찰청 기동순찰 · 특수 경비·전술팀</li>
+              <li>• <strong class="text-white">내부 수납:</strong> IRON PRO 본체 2대 + 듀얼 하네스 + USB-C 케이블 + IRON BEACON</li>
+            </ul>
+          </div>
+
+          <!-- 2. IRON STANDARD 전용 세이프티 오렌지 브리프케이스 -->
+          <div class="editorial-card p-5 sm:p-8 space-y-5 bg-white border-2 border-[#D97757]/50">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold px-3 py-1 rounded-md bg-[#FDF4F0] text-[#D97757]">HIGH-VISIBILITY SAFETY CASE</span>
+              <span class="text-xs font-bold text-[#575652]">SAFETY ORANGE</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#141413]">VALLOR IRON STANDARD 브리프케이스</h2>
+
+            <div class="rounded-xl overflow-hidden bg-[#141413] border border-[#E5E2DC] aspect-[4/5] flex items-center justify-center">
+              <img
+                src="briefcase-std.jpg"
+                alt="VALLOR IRON STANDARD 오렌지 하드 브리프케이스"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <ul class="space-y-2 text-xs sm:text-sm text-[#575652]">
+              <li>• <strong class="text-[#141413]">외장 컬러:</strong> 고시인성 세이프티 오렌지 하우징 · 현장 야적·차량 적재 시 즉시 식별</li>
+              <li>• <strong class="text-[#141413]">적용 직군:</strong> 건설현장 안전관리팀 · 플랜트·제조 사업장 · 지자체 안전단속</li>
+              <li>• <strong class="text-[#141413]">내부 수납:</strong> IRON STANDARD 본체 2대 + 듀얼 하네스 + USB-C 케이블 + IRON BEACON</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 브리프케이스 1세트 표준 수납 구성품 안내 -->
+        <div class="editorial-card p-5 sm:p-8 space-y-5 bg-white">
+          <div class="border-b border-[#E5E2DC] pb-3">
+            <span class="text-xs font-extrabold text-[#D97757]">1-SET FULL PACKAGE CONTENTS</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-[#141413] mt-0.5">브리프케이스 1세트 기본 지급 구성품 (전 구성 일체 수납)</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC]">
+              <p class="text-xs font-extrabold text-[#D97757]">01 · DUAL BODYCAM</p>
+              <p class="font-bold text-[#141413] mt-1">IRON 바디캠 본체 2대</p>
+              <p class="text-xs text-[#575652] mt-1">전면용 1대 + 후면용 1대 (분리형 배터리 기본 장착)</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC]">
+              <p class="text-xs font-extrabold text-[#D97757]">02 · DUAL HARNESS</p>
+              <p class="font-bold text-[#141413] mt-1">전·후방 듀얼 하네스 1벌</p>
+              <p class="text-xs text-[#575652] mt-1">전면 좌·우 어깨 스트랩 선택 체결 + 후면 X자 중앙 도킹</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC]">
+              <p class="text-xs font-extrabold text-[#D97757]">03 · USB-C DIRECT</p>
+              <p class="font-bold text-[#141413] mt-1">USB Type-C 충전선</p>
+              <p class="text-xs text-[#575652] mt-1">크래들 없이 차량·현장사무실 즉시 직결 충전</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#FDF4F0] border border-[#D97757]/40">
+              <p class="text-xs font-extrabold text-[#D97757]">04 · BONUS INCLUDED</p>
+              <p class="font-bold text-[#141413] mt-1">IRON BEACON 1대 기본 지급</p>
+              <p class="text-xs text-[#575652] mt-1">120시간 조난·유해가스·95dB 경고 비콘 기본 포함</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 4: 하네스 & 현장 실전 장착                            -->
+    <!-- ========================================================= -->
+    <section id="page-harness" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-16 space-y-12">
+
+        <div class="border-b border-[#E5E2DC] pb-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#D97757]">04 · HARNESS &amp; FIELD DEPLOYMENT</p>
+          <h1 class="font-editorial text-2xl sm:text-4xl font-bold text-[#141413] mt-1">하네스 전·후면 구조 &amp; 직군별 현장 장착</h1>
+          <p class="text-sm sm:text-base text-[#575652] mt-2 max-w-3xl">
+            전면 좌·우 어깨 스트랩 선택 장착과 후면 등판 중앙 X형 연결판 도킹을 결합해 착용 흔들림과 후방 사각지대를 동시에 해소합니다.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+          <div class="editorial-card p-5 sm:p-8 space-y-4">
+            <h2 class="text-lg sm:text-2xl font-extrabold text-[#141413]">전면부 (FRONT) · 하네스 좌·우 장착</h2>
+            <div class="rounded-xl bg-[#F3F1EC] border border-[#E5E2DC] p-3">
+              <img
+                src="harness1.jpg"
+                alt="전면부 하네스"
+                class="w-full h-auto rounded-lg"
+              />
+            </div>
+            <p class="text-sm text-[#575652]">가슴 정중앙 압박을 배제하고 작업자 주손에 맞춰 좌·우 어깨 스트랩에 선택 탈부착합니다.</p>
+          </div>
+
+          <div class="editorial-card p-5 sm:p-8 space-y-4">
+            <h2 class="text-lg sm:text-2xl font-extrabold text-[#141413]">후면부 (REAR) · 등판 X자 중앙 도킹</h2>
+            <div class="rounded-xl bg-[#F3F1EC] border border-[#E5E2DC] p-3">
+              <img
+                src="haress.jpg"
+                alt="후면부 하네스"
+                class="w-full h-auto rounded-lg"
+              />
+            </div>
+            <p class="text-sm text-[#575652]">등판 중앙 X형 연결판에 후방 바디캠을 도킹해 등 뒤에서 접근하는 위험 요소까지 동시에 채증합니다.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="editorial-card p-5 space-y-3">
+            <div class="rounded-xl bg-[#F3F1EC] overflow-hidden h-80 sm:h-96 flex items-center justify-center p-2">
+              <img src="field-police.jpg" alt="경찰청 현장 장착" class="w-full h-full object-contain rounded-lg" />
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-[#141413]">경찰청 · 순찰 및 민원 대응</h3>
+            <p class="text-xs sm:text-sm text-[#575652]">외근 조끼 위 하네스 좌·우 장착과 레드·블루 경광등으로 공무집행 현장의 적법 절차를 입증합니다.</p>
+          </div>
+
+          <div class="editorial-card p-5 space-y-3">
+            <div class="rounded-xl bg-[#F3F1EC] overflow-hidden h-80 sm:h-96 flex items-center justify-center p-2">
+              <img src="field-fire.jpg" alt="소방청 현장 장착" class="w-full h-full object-contain rounded-lg" />
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-[#141413]">소방청 · 화재 및 구조 현장</h3>
+            <p class="text-xs sm:text-sm text-[#575652]">방화복 위 하네스 체결, 200°C 초내열 및 72시간 조난 비콘으로 고온·매몰 출동 대원을 보호합니다.</p>
+          </div>
+
+          <div class="editorial-card p-5 space-y-3">
+            <div class="rounded-xl bg-[#F3F1EC] overflow-hidden h-80 sm:h-96 flex items-center justify-center p-2">
+              <img src="field-construction.jpg" alt="건설현장 장착" class="w-full h-full object-contain rounded-lg" />
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-[#141413]">건설·산업 현장 · 안전관리</h3>
+            <p class="text-xs sm:text-sm text-[#575652]">안전조끼 위 세이프티 오렌지 STANDARD 장착으로 중대재해처벌법 안전보건 확보 의무 이행을 증빙합니다.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 5: 중대재해처벌법 & 산업안전보건법(산안법)              -->
+    <!-- ========================================================= -->
+    <section id="page-safetylaw" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-16 space-y-12">
+
+        <div class="border-b border-[#E5E2DC] pb-6 space-y-2">
+          <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-[#FDF4F0] text-[#D97757]">COMPLIANCE &amp; LEGAL DEFENSE</span>
+          <h1 class="font-editorial text-2xl sm:text-4xl font-bold text-[#141413]">중대재해처벌법 · 산업안전보건법(산안법) 완벽 대응</h1>
+          <p class="text-sm sm:text-base text-[#575652] max-w-4xl break-keep">
+            경영책임자의 안전보건 확보 의무 이행 물증(AES-256 위변조 방지)과 건설현장 산업안전보건관리비 즉시 집행(초기비 0원 장기렌탈)을 동시에 해결합니다.
+          </p>
+        </div>
+
+        <!-- 1. 경영책임자 vs 현장 근로자 핵심 관점 비교 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="editorial-card p-6 sm:p-8 space-y-3 border-t-4 border-t-[#141413]">
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded bg-[#141413] text-white">기업 · 경영책임자 입장</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#141413]">“객관적 영상이 없으면 회사가 모든 관리 부실 책임을 집니다”</h2>
+            <p class="text-xs sm:text-sm text-[#575652] leading-relaxed">
+              TBM 안전점검회의, 보호구 착용 확인, 위험 구역 통제 과정을 전·후방 320°로 기록해 수사기관 및 고용노동부 감독 시 경영책임자의 안전보건 확보 의무 이행을 객관적으로 입증합니다.
+            </p>
+          </div>
+
+          <div class="editorial-card p-6 sm:p-8 space-y-3 border-t-4 border-t-[#D97757]">
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded bg-[#D97757] text-white">현장 근로자 · 대원 입장</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#141413]">“감시 카메라가 아니라, 내 생명을 지키는 방패입니다”</h2>
+            <p class="text-xs sm:text-sm text-[#575652] leading-relaxed">
+              야간·터널 300~500m 고시인성 경광으로 중장비 협착 사고를 예방하고, 붕괴·질식 시 IRON BEACON과 바디캠이 72~120시간 조난 신호와 95dB 경보음을 송출해 골든타임 내 구조를 돕습니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. 중대재해처벌법 · 산안법 5대 상세 대응 모듈 -->
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <p class="text-xs font-extrabold text-[#D97757]">5 PILLARS OF SAFETY COMPLIANCE</p>
+              <h2 class="font-editorial text-xl sm:text-2xl font-bold text-[#141413]">현장 안전관리 · 법적 방어 5대 핵심 실행 체계</h2>
+            </div>
+            <span class="text-xs font-semibold text-[#575652]">고용노동부 감독 · 수사기관 증빙 대응</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="editorial-card p-6 space-y-2.5 bg-white">
+              <span class="text-xs font-extrabold text-[#D97757]">01 · 중대재해처벌법 제4조</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#141413]">안전보건 확보 의무 이행 입증</h3>
+              <p class="text-xs sm:text-sm text-[#575652] leading-relaxed">
+                유해·위험요인 확인 및 개선 절차, 작업 전 TBM 교육, 안전수칙 준수 지시 이행 내역을 위변조 불가능한 타임스탬프 영상으로 보존해 경영책임자의 면책·방어 근거를 확보합니다.
+              </p>
+            </div>
+
+            <div class="editorial-card p-6 space-y-2.5 bg-white">
+              <span class="text-xs font-extrabold text-[#D97757]">02 · 산업안전보건법 제38·39조</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#141413]">추락·협착·질식 위험 예방 조치</h3>
+              <p class="text-xs sm:text-sm text-[#575652] leading-relaxed">
+                전·후방 320° 사각지대 없는 시야 확보, 야간·터널 500m 경광바, 밀폐공간 유해가스·맨다운 감지 비콘을 결합해 고위험 공정의 중대 사고를 선제적으로 차단합니다.
+              </p>
+            </div>
+
+            <div class="editorial-card p-6 space-y-2.5 bg-white">
+              <span class="text-xs font-extrabold text-[#D97757]">03 · 건설업 산업안전보건관리비</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#141413]">초기 예산 0원 · 안전관리비 집행</h3>
+              <p class="text-xs sm:text-sm text-[#575652] leading-relaxed">
+                트랙 B 장기렌탈(월 정액) 도입 시 목돈 지출 없이 현장 산업안전보건관리비 항목으로 매월 적법하게 집행할 수 있으며, 기성 청구를 위한 공식 점검 레포트를 제공합니다.
+              </p>
+            </div>
+
+            <div class="editorial-card p-6 space-y-2.5 bg-white">
+              <span class="text-xs font-extrabold text-[#D97757]">04 · AES-256 무결성 법적 증거능력</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#141413]">임의 삭제·조작 원천 차단 봉인</h3>
+              <p class="text-xs sm:text-sm text-[#575652] leading-relaxed">
+                일반 MP4 파일과 달리 기기 내부에서 즉시 AES-256 암호화 봉인되어 현장 임의 삭제가 불가능하며, 사고 발생 시 법원·수사기관 제출용 무결성 원본으로 활용됩니다.
+              </p>
+            </div>
+
+            <div class="editorial-card p-6 space-y-2.5 bg-white md:col-span-2 lg:col-span-2">
+              <span class="text-xs font-extrabold text-[#D97757]">05 · 지자체 · 공공기관 소액 수의계약</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#141413]">2,000만 원 이하 수의계약 &amp; 시범 도입 즉시 대응</h3>
+              <p class="text-xs sm:text-sm text-[#575652] leading-relaxed">
+                지방계약법 및 국가계약법상 추정가격 2,000만 원 이하 소액 수의계약 범위 내에서 부서별 시범 도입(일시불 세트 또는 연간 렌탈)을 24시간 내 견적·규격서 발급으로 신속 지원합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 실무 FAQ TOP 5 -->
+        <div class="editorial-card p-5 sm:p-8 space-y-4 bg-white">
+          <h2 class="font-editorial text-lg sm:text-2xl font-bold text-[#141413]">관공서 · 건설사 담당자가 가장 많이 묻는 도입 질문 TOP 5</h2>
+          <div class="divide-y divide-[#E5E2DC] text-xs sm:text-sm">
+            <details class="py-3.5" open>
+              <summary class="font-extrabold text-[#141413] cursor-pointer">Q1. 근로자가 개인 스마트폰처럼 영상을 임의로 삭제하거나 외부로 유출할 수 있나요?</summary>
+              <p class="text-[#575652] mt-2 leading-relaxed">
+                불가능합니다. IRON SERIES는 일반 MP4가 아닌 <strong>AES-256 암호화 및 위변조 방지 타임스탬프</strong> 방식으로 봉인 저장되므로 현장 작업자가 임의로 삭제하거나 유출할 수 없으며, <strong>사고·분쟁 발생 시 기관·기업의 공식 협조 요청에 따라 발로르 본사 엔지니어가 직접 방문하여 전용 복호화 프로그램에서만 봉인 해제하여 열람할 수 있습니다.</strong>
+              </p>
+            </details>
+            <details class="py-3.5">
+              <summary class="font-extrabold text-[#141413] cursor-pointer">Q2. 건설현장 [산업안전보건관리비]로 전액 집행이 가능한가요?</summary>
+              <p class="text-[#575652] mt-2 leading-relaxed">
+                네, 가능합니다. 트랙 B 장기렌탈(초기 도입비 0원 · 월 정액) 구조로 산업안전보건관리비 항목에서 적법하게 집행하실 수 있도록 공식 견적서와 [장비 무결성 점검 리포트]를 지원합니다.
+              </p>
+            </details>
+            <details class="py-3.5">
+              <summary class="font-extrabold text-[#141413] cursor-pointer">Q3. 관공서·지자체는 2,000만 원 이하 수의계약으로 바로 도입할 수 있나요?</summary>
+              <p class="text-[#575652] mt-2 leading-relaxed">
+                네, 추정가격 2,000만 원 이하 소액 수의계약 한도 내에서 시범 도입(일시불 또는 연간 렌탈)이 즉시 가능하며 규격서·비교견적서를 24시간 내 발급해 드립니다.
+              </p>
+            </details>
+            <details class="py-3.5">
+              <summary class="font-extrabold text-[#141413] cursor-pointer">Q4. 혹서기 용접·화재 현장이나 폭우 속에서도 촬영과 조난 비콘이 정상 작동하나요?</summary>
+              <p class="text-[#575652] mt-2 leading-relaxed">
+                네, 일반 바디캠이 45°C 전후에서 과열 셧다운되는 것과 달리 IRON SERIES는 <strong>200°C 초내열(UL94 V-0) 단열 격벽</strong>과 <strong>IP68 완전 방진·방수</strong> 설계를 적용해 극한 고열·폭우·분진 환경에서도 중단 없이 채증하고 72~120시간 조난 신호를 송출합니다.
+              </p>
+            </details>
+            <details class="py-3.5">
+              <summary class="font-extrabold text-[#141413] cursor-pointer">Q5. 장기간 사용 시 배터리 수명이 줄어들면 어떻게 관리되나요?</summary>
+              <p class="text-[#575652] mt-2 leading-relaxed">
+                발로르는 일체형 폐기 구조가 아닌 <strong>약정 주기 분리형 배터리 순환 시스템</strong>을 운영합니다. 렌탈 및 케어 약정 주기에 맞춰 본사 엔지니어가 신품 배터리 팩으로 순환 교체하고 DOCK-16 무결성 점검을 수행하므로 항상 신품 수준의 가동 시간을 유지합니다.
+              </p>
+            </details>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 6: 도입 단가 & TCO 시뮬레이터 (비콘 포함 인상안 반영)   -->
+    <!-- ========================================================= -->
+    <section id="page-pricing" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-16 space-y-10">
+
+        <div class="border-b border-[#E5E2DC] pb-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#D97757]">06 · TWO-TRACK PRICING &amp; TCO SIMULATOR</p>
+          <h1 class="font-editorial text-2xl sm:text-4xl font-bold text-[#141413] mt-1">도입 단가표 &amp; TCO 계산기</h1>
+          <p class="text-sm sm:text-base text-[#575652] mt-2 break-keep">
+            브리프케이스 1세트 구매·렌탈 시 <strong>듀얼 바디캠(2대) + 하네스 + USB-C 충전선 + IRON BEACON(299,000원 상당)</strong>이 모두 기본 지급됩니다.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+          <div class="editorial-card p-5 sm:p-8 space-y-4">
+            <div class="flex items-center justify-between border-b border-[#E5E2DC] pb-3">
+              <h2 class="text-lg sm:text-2xl font-extrabold text-[#141413]">[트랙 A] 일시불 구매 + 전용 케어</h2>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#FDF4F0] text-[#D97757]">BEACON 기본 지급</span>
+            </div>
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead>
+                <tr class="border-b border-[#D4CFC5] bg-[#FAF9F6]">
+                  <th class="py-3 px-3 font-bold">구분 (세트당)</th>
+                  <th class="py-3 px-3 font-bold text-[#D97757]">STD</th>
+                  <th class="py-3 px-3 font-bold text-[#141413]">PRO</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E5E2DC]">
+                <tr><td class="py-3 px-3 font-semibold">일시불 세트 (BEACON 포함)</td><td class="py-3 px-3 font-extrabold">150만 원</td><td class="py-3 px-3 font-extrabold">170만 원</td></tr>
+                <tr><td class="py-3 px-3 font-semibold">프리미엄 케어 (연 / 4년)</td><td class="py-3 px-3">연 21.9만 / <strong class="text-[#D97757]">60만</strong></td><td class="py-3 px-3">연 25.9만 / <strong class="text-[#D97757]">80만</strong></td></tr>
+                <tr><td class="py-3 px-3 font-semibold">스마트 케어 (렌탈종료시)</td><td class="py-3 px-3">월 2.0만</td><td class="py-3 px-3">월 3.0만</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="editorial-card p-5 sm:p-8 space-y-4">
+            <div class="flex items-center justify-between border-b border-[#E5E2DC] pb-3">
+              <h2 class="text-lg sm:text-2xl font-extrabold text-[#141413]">[트랙 B] 2~5년 올인원 장기렌탈</h2>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#F3F1EC] text-[#141413]">초기비 0원 · BEACON 포함</span>
+            </div>
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead>
+                <tr class="border-b border-[#D4CFC5] bg-[#FAF9F6]">
+                  <th class="py-3 px-3 font-bold">약정 기간</th>
+                  <th class="py-3 px-3 font-bold text-[#D97757]">STD (월)</th>
+                  <th class="py-3 px-3 font-bold text-[#141413]">PRO (월)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E5E2DC]">
+                <tr><td class="py-3 px-3 font-semibold">2년 (배터리 1회 교체)</td><td class="py-3 px-3">75,900원</td><td class="py-3 px-3">85,900원</td></tr>
+                <tr><td class="py-3 px-3 font-semibold">3년 (배터리 2회 교체)</td><td class="py-3 px-3">65,900원</td><td class="py-3 px-3">75,900원</td></tr>
+                <tr><td class="py-3 px-3 font-semibold">4년 (배터리 3회 교체)</td><td class="py-3 px-3">55,900원</td><td class="py-3 px-3">65,900원</td></tr>
+                <tr class="bg-[#FDF4F0]"><td class="py-3 px-3 font-extrabold">5년 (배터리 4회 교체)</td><td class="py-3 px-3 font-extrabold text-[#D97757]">45,900원</td><td class="py-3 px-3 font-extrabold">55,900원</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- IRON BEACON 별도 단발성 일시불 공급가 카드 -->
+        <div class="editorial-card p-5 sm:p-7 bg-[#FAF9F6] border border-[#D4CFC5] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold text-[#D97757]">STANDALONE ADD-ON · 단발성 일시불 별도 판매</span>
+            <h3 class="text-lg font-extrabold text-[#141413] mt-0.5">IRON BEACON 단품 별도 도입 (추가 작업자 전원 지급용)</h3>
+            <p class="text-xs text-[#575652] mt-1">브리프케이스 세트 구매 시 1대가 기본 포함되며, 추가 현장 인원 지급용 단품은 별도 일시불로 공급됩니다.</p>
+          </div>
+          <div class="text-left sm:text-right shrink-0">
+            <p class="text-xs font-bold text-[#575652]">단발성 일시불 공급가 (개당 · VAT 별도)</p>
+            <p class="text-2xl sm:text-3xl font-extrabold text-[#D97757]">299,000원</p>
+          </div>
+        </div>
+
+        <!-- TCO 시뮬레이터 -->
+        <div class="editorial-card p-5 sm:p-8 space-y-6">
+          <h2 class="font-editorial text-lg sm:text-2xl font-bold text-[#141413]">기관 · 기업 도입 예산 &amp; TCO 시뮬레이터</h2>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" id="calcModelStd" onclick="setCalcModel('STD')" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-[#D97757] text-white">IRON STD</button>
+                <button type="button" id="calcModelPro" onclick="setCalcModel('PRO')" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-[#FAF9F6] text-[#141413] border border-[#D4CFC5]">IRON PRO</button>
+                <button type="button" id="calcModelBeacon" onclick="setCalcModel('BEACON')" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-[#FAF9F6] text-[#141413] border border-[#D4CFC5]">BEACON 단품</button>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                  <label for="calcQtyRange">도입 수량</label>
+                  <span id="calcQtyLabel" class="text-[#D97757] font-extrabold">20 세트</span>
+                </div>
+                <input id="calcQtyRange" type="range" min="1" max="300" value="20" oninput="updateCalculator()" class="w-full" />
+              </div>
+              <select id="calcYearsSelect" onchange="updateCalculator()" class="w-full rounded-xl bg-[#FAF9F6] border border-[#D4CFC5] px-4 py-2.5 text-sm font-medium">
+                <option value="2">2년 렌탈 약정</option>
+                <option value="3">3년 렌탈 약정</option>
+                <option value="4">4년 렌탈 약정</option>
+                <option value="5" selected>5년 렌탈 약정</option>
+              </select>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 sm:p-5 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC]">
+                <p class="text-xs font-bold text-[#575652]">트랙 A · 일시불 총액</p>
+                <p id="resLumpBase" class="text-xl sm:text-2xl font-extrabold text-[#141413] mt-1">3,000만 원</p>
+                <p id="resLumpDesc" class="text-xs text-[#575652] mt-1">STD 150만 원 × 20세트 (BEACON 포함)</p>
+              </div>
+              <div class="p-4 sm:p-5 rounded-xl bg-[#FDF4F0] border border-[#D97757]/40">
+                <p class="text-xs font-bold text-[#D97757]">트랙 B · 월 렌탈료 (초기비 0원)</p>
+                <p id="resRentalMonthly" class="text-xl sm:text-2xl font-extrabold text-[#D97757] mt-1">918,000원 /월</p>
+                <p id="resRentalMonthlyDesc" class="text-xs text-[#575652] mt-1">5년 약정 · 대당 월 45,900원 × 20세트</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 7: 로드맵                                            -->
+    <!-- ========================================================= -->
+    <section id="page-roadmap" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-16 space-y-10">
+        <div class="border-b border-[#E5E2DC] pb-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#D97757]">07 · CORPORATE ROADMAP (2026–2028)</p>
+          <h1 class="font-editorial text-2xl sm:text-4xl font-bold text-[#141413] mt-1">2026 ~ 2028 기업 · 기술 로드맵</h1>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="editorial-card p-6 space-y-2 border-l-4 border-l-[#141413]">
+            <span class="text-xs font-extrabold text-[#141413]">PHASE 01 · 2026 H1</span>
+            <h2 class="text-lg font-extrabold">IRON PRO · STANDARD · BEACON 코어 아키텍처 완성</h2>
+            <p class="text-xs sm:text-sm text-[#575652]">200°C 초내열 단열 격벽, IP68 방수, 듀얼 하네스 및 브리프케이스 통합 패키지 양산</p>
+          </div>
+          <div class="editorial-card p-6 space-y-2 border-l-4 border-l-[#D97757]">
+            <span class="text-xs font-extrabold text-[#D97757]">PHASE 02 · 2026 H2</span>
+            <h2 class="text-lg font-extrabold">국내 주요 지자체 · 소방 · 1군 건설사 초도 공급</h2>
+            <p class="text-xs sm:text-sm text-[#575652]">조달 등록 및 건설사 산업안전보건관리비 장기렌탈 네트워크 · 배터리 순환 물류 가동</p>
+          </div>
+          <div class="editorial-card p-6 space-y-2 border-l-4 border-l-[#141413]">
+            <span class="text-xs font-extrabold text-[#141413]">PHASE 03 · 2027</span>
+            <h2 class="text-lg font-extrabold">전국 단위 렌탈망 확대 &amp; 텔레메트리 고도화</h2>
+            <p class="text-xs sm:text-sm text-[#575652]">누적 1,000세트 보급 및 생체·고온·낙상 센서와 지휘본부 실시간 비상 알림 연동</p>
+          </div>
+          <div class="editorial-card p-6 space-y-2 border-l-4 border-l-[#D97757]">
+            <span class="text-xs font-extrabold text-[#D97757]">PHASE 04 · 2028+</span>
+            <h2 class="text-lg font-extrabold">엣지 AI 현장 위험 감지 &amp; 통합 관제 SaaS</h2>
+            <p class="text-xs sm:text-sm text-[#575652]">온디바이스 AI 화재·위험구역 자동 경보 및 본사 안전상황실 다중 라이브 관제 구독</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 8: 장비 점검 · 레포트 (16대 단위 페이지 일괄 점검)      -->
+    <!-- ========================================================= -->
+    <section id="page-diagnostics" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-16 space-y-10">
+        <div class="border-b border-[#E5E2DC] pb-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#D97757]">08 · DOCK-16 DIAGNOSTICS &amp; REPORT</p>
+          <h1 class="font-editorial text-2xl sm:text-4xl font-bold text-[#141413] mt-1">장비 자가 점검 · 담당자 레포트 전송 (16대 단위)</h1>
+          <p class="text-sm sm:text-base text-[#575652] mt-2">
+            VALLOR DOCK-16 규격에 맞춰 1페이지당 16대씩 이상 유무를 일괄 점검하고 담당자 이메일로 공식 레포트를 발송합니다.
+          </p>
+        </div>
+
+        <div class="editorial-card p-5 sm:p-8 space-y-6 bg-white">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E2DC] pb-4">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="setDiagPage(1)" id="diagPageBtn1" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#141413] text-white">1페이지 (1~16번)</button>
+              <button type="button" onclick="setDiagPage(2)" id="diagPageBtn2" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#F3F1EC] text-[#141413]">2페이지 (17~32번)</button>
+              <button type="button" onclick="setDiagPage(3)" id="diagPageBtn3" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#F3F1EC] text-[#141413]">3페이지 (33~48번)</button>
+            </div>
+            <button type="button" onclick="selectAllCurrent16()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#FDF4F0] text-[#D97757] border border-[#D97757]/40">
+              ✓ 현재 16대 전체 이상없음 체크
+            </button>
+          </div>
+
+          <div id="diag16Grid" class="grid grid-cols-4 sm:grid-cols-4 lg:grid-cols-8 gap-2 sm:gap-2.5"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <input id="diagManagerEmail" type="email" placeholder="담당자 이메일 (예: safety@company.co.kr)" class="sm:col-span-2 rounded-xl bg-[#FAF9F6] border border-[#D4CFC5] px-4 py-3 text-base sm:text-sm" />
+            <button type="button" onclick="sendBatchReport()" class="py-3.5 px-4 rounded-xl text-sm font-extrabold bg-[#141413] text-white">레포트 발송 →</button>
+          </div>
+          <p id="diagReportStatus" class="text-xs font-bold text-[#D97757]"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 9: 도입 문의                                         -->
+    <!-- ========================================================= -->
+    <section id="page-inquiry" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-16 space-y-8">
+        <div class="border-b border-[#E5E2DC] pb-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#D97757]">09 · INQUIRY</p>
+          <h1 class="font-editorial text-2xl sm:text-4xl font-bold text-[#141413] mt-1">B2G · B2B 도입 문의</h1>
+          <p class="text-sm sm:text-base text-[#575652] mt-2">공식 문의 메일: vallor@vallor.kr</p>
+        </div>
+
+        <form onsubmit="submitInquiryForm(event)" class="editorial-card p-5 sm:p-8 space-y-4 max-w-3xl">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input id="inqOrg" type="text" required placeholder="기관 / 기업명 *" class="rounded-xl bg-[#FAF9F6] border border-[#D4CFC5] px-4 py-3 text-base sm:text-sm" />
+            <input id="inqName" type="text" required placeholder="담당자 성함 및 연락처 *" class="rounded-xl bg-[#FAF9F6] border border-[#D4CFC5] px-4 py-3 text-base sm:text-sm" />
+          </div>
+          <textarea id="inqNote" rows="3" placeholder="희망 모델(PRO/STD/BEACON), 수량, 현장 환경 등을 적어주세요." class="w-full rounded-xl bg-[#FAF9F6] border border-[#D4CFC5] px-4 py-3 text-base sm:text-sm"></textarea>
+          <button type="submit" class="w-full sm:w-auto py-3.5 px-6 rounded-xl text-sm font-extrabold bg-[#D97757] text-white">도입 문의 접수 →</button>
+          <p id="inqDoneMsg" class="text-xs font-bold text-[#15803D]"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 모바일 하단 고정 퀵 네비게이션 바 -->
+  <nav aria-label="모바일 하단 고정 메뉴" class="xl:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E5E2DC] pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+    <div class="grid grid-cols-5 h-16">
+      <button type="button" data-page="home" onclick="navigateTo('home')" class="nav-btn active flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold text-[#575652] border-0 rounded-none">
+        <span>홈</span>
+      </button>
+      <button type="button" data-page="series" onclick="navigateTo('series')" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold text-[#575652] border-0 rounded-none">
+        <span>IRON</span>
+      </button>
+      <button type="button" data-page="briefcase" onclick="navigateTo('briefcase')" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold text-[#575652] border-0 rounded-none">
+        <span>케이스</span>
+      </button>
+      <button type="button" data-page="pricing" onclick="navigateTo('pricing')" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold text-[#575652] border-0 rounded-none">
+        <span>단가표</span>
+      </button>
+      <button type="button" data-page="inquiry" onclick="navigateTo('inquiry')" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold text-[#D97757] border-0 rounded-none">
+        <span>도입문의</span>
+      </button>
+    </div>
+  </nav>
+
+  <footer class="border-t border-[#E5E2DC] bg-[#F3F1EC] py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#575652]">
+      <div>
+        <span class="font-bold text-[#141413]">주식회사 발로르 (VALLOR.INC)</span> · 어떤 거친 현장에서도, 당신의 흔적과 안전은 지워지지 않습니다.
+      </div>
+      <div>vallor@vallor.kr</div>
+    </div>
+  </footer>
+
+  <script>
+    let currentCalcModel = 'STD';
+    let currentProColor = 'black';
+    let introAutoTimer = null;
+    let currentIntroStep = 0;
+    let introFinished = false;
+    let introGestureLock = false;
+    let currentDiagPage = 1;
+    let checkedUnits = {};
+    let manualAdvanceIntroFn = null;
+
+    function nextIntroStepManual() {
+      if (typeof manualAdvanceIntroFn === 'function') {
+        manualAdvanceIntroFn(1);
+      } else {
+        finishEntranceIntro();
+      }
+    }
+
+    function startEntranceIntro() {
+      const overlay = document.getElementById('entranceIntroOverlay');
+      if (!overlay) return;
+
+      const totalSlides = 5;
+      const stepDuration = 3000;
+
+      function renderIntroStep(index) {
+        if (introFinished) return;
+        currentIntroStep = index;
+
+        for (let i = 0; i < totalSlides; i++) {
+          const wordEl = document.getElementById(`intro-word-${i}`);
+          const dotEl = document.getElementById(`intro-dot-${i}`);
+          if (wordEl) {
+            wordEl.classList.remove('active', 'exit');
+            if (i === index) wordEl.classList.add('active');
+            else if (i < index) wordEl.classList.add('exit');
+          }
+          if (dotEl) {
+            dotEl.className = i === index
+              ? 'w-8 h-1 rounded-full bg-white transition-all duration-300'
+              : 'w-2.5 h-1 rounded-full bg-white/30 transition-all duration-300';
+          }
+        }
+
+        if (introAutoTimer) clearTimeout(introAutoTimer);
+        introAutoTimer = setTimeout(() => {
+          advanceIntroStep(1);
+        }, index === 4 ? 4200 : stepDuration);
+      }
+
+      function advanceIntroStep(delta) {
+        if (introFinished) return;
+        const nextIndex = currentIntroStep + delta;
+        if (nextIndex < 0) {
+          renderIntroStep(0);
+          return;
+        }
+        if (nextIndex >= totalSlides) {
+          finishEntranceIntro();
+          return;
+        }
+        renderIntroStep(nextIndex);
+      }
+
+      manualAdvanceIntroFn = advanceIntroStep;
+
+      function triggerGestureStep(delta) {
+        if (introFinished || introGestureLock) return;
+        introGestureLock = true;
+        advanceIntroStep(delta);
+        setTimeout(() => { introGestureLock = false; }, 420);
+      }
+
+      const onWheel = (e) => {
+        if (introFinished) return;
+        e.preventDefault();
+        if (Math.abs(e.deltaY) < 12 && Math.abs(e.deltaX) < 12) return;
+        const delta = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX) > 0 ? 1 : -1;
+        triggerGestureStep(delta);
+      };
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const onTouchStart = (e) => {
+        if (introFinished || !e.touches || !e.touches.length) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      };
+      const onTouchEnd = (e) => {
+        if (introFinished || !e.changedTouches || !e.changedTouches.length) return;
+        const dx = touchStartX - e.changedTouches[0].clientX;
+        const dy = touchStartY - e.changedTouches[0].clientY;
+        if (Math.abs(dx) < 28 && Math.abs(dy) < 28) return;
+        const primaryDelta = Math.abs(dx) >= Math.abs(dy) ? dx : dy;
+        triggerGestureStep(primaryDelta > 0 ? 1 : -1);
+      };
+
+      overlay.addEventListener('wheel', onWheel, { passive: false });
+      overlay.addEventListener('touchstart', onTouchStart, { passive: true });
+      overlay.addEventListener('touchend', onTouchEnd, { passive: true });
+
+      overlay._cleanupIntroListeners = () => {
+        overlay.removeEventListener('wheel', onWheel);
+        overlay.removeEventListener('touchstart', onTouchStart);
+        overlay.removeEventListener('touchend', onTouchEnd);
+      };
+
+      renderIntroStep(0);
+    }
+
+    function finishEntranceIntro() {
+      if (introFinished) return;
+      introFinished = true;
+      if (introAutoTimer) {
+        clearTimeout(introAutoTimer);
+        introAutoTimer = null;
+      }
+      const overlay = document.getElementById('entranceIntroOverlay');
+      if (overlay) {
+        if (typeof overlay._cleanupIntroListeners === 'function') {
+          overlay._cleanupIntroListeners();
+        }
+        overlay.classList.add('fade-out');
+        setTimeout(() => { overlay.style.display = 'none'; }, 850);
+      }
+    }
+
+    function setFieldSimMode(mode) {
+      const dualBtn = document.getElementById('simModeDualBtn');
+      const singleBtn = document.getElementById('simModeSingleBtn');
+      const nightBtn = document.getElementById('simModeNightBtn');
+      const rearCone = document.getElementById('simRearCone');
+      const rearBadgeBg = document.getElementById('simRearBadgeBg');
+      const rearBadgeText = document.getElementById('simRearBadgeText');
+      const wave1 = document.getElementById('simBeaconWave1');
+      const wave2 = document.getElementById('simBeaconWave2');
+      const chip = document.getElementById('simStatusChip');
+      const title = document.getElementById('simStatusTitle');
+      const desc = document.getElementById('simStatusDesc');
+      const specAngle = document.getElementById('simSpecAngle');
+      const specGps = document.getElementById('simSpecGps');
+      const specBeep = document.getElementById('simSpecBeep');
+      const specSec = document.getElementById('simSpecSec');
+
+      const baseInactive = 'px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-[#F3F1EC] text-[#575652] hover:text-[#141413] transition';
+      dualBtn.className = baseInactive;
+      singleBtn.className = baseInactive;
+      nightBtn.className = baseInactive;
+
+      if (mode === 'dual') {
+        dualBtn.className = 'px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-[#141413] text-white transition';
+        if (rearCone) rearCone.style.display = 'block';
+        if (rearBadgeBg) rearBadgeBg.setAttribute('stroke', '#D97757');
+        if (rearBadgeText) {
+          rearBadgeText.textContent = '후방 100% + GPS·비콘';
+          rearBadgeText.setAttribute('fill', '#FDBA74');
+        }
+        if (wave1) wave1.setAttribute('opacity', '0.25');
+        if (wave2) wave2.setAttribute('opacity', '0.2');
+        chip.textContent = 'MODE 01 · VALLOR 전·후방 듀얼 + 생존 비콘 패키지';
+        title.textContent = '전·후방 320° 사각지대 제로 + GPS 위치 송출 · 95dB 경고 비프음 통합 방호';
+        desc.textContent = '전면·후면 듀얼 바디캠(320° 커버)과 전용 IRON BEACON이 결합되어 등 뒤 중장비 접근까지 빈틈없이 채증합니다. 매몰·쓰러짐·유해가스 감지 시 GPS 위치 좌표와 72~120시간 조난 신호, 95~100dB 고음압 비프음을 즉시 발신해 골든타임 내 구조를 보장합니다.';
+        specAngle.textContent = '전·후방 320° 듀얼 채증';
+        specGps.textContent = 'GPS + 72~120H 비콘 송출';
+        specGps.className = 'text-xs sm:text-sm font-extrabold text-[#D97757] mt-0.5';
+        specBeep.textContent = '95~100dB 고음압 경보';
+        specBeep.className = 'text-xs sm:text-sm font-extrabold text-[#141413] mt-0.5';
+        specSec.textContent = '200°C 방호 · AES-256 봉인';
+        specSec.className = 'text-xs sm:text-sm font-extrabold text-[#141413] mt-0.5';
+      } else if (mode === 'single') {
+        singleBtn.className = 'px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-[#575652] text-white transition';
+        if (rearCone) rearCone.style.display = 'none';
+        if (rearBadgeBg) rearBadgeBg.setAttribute('stroke', '#EF4444');
+        if (rearBadgeText) {
+          rearBadgeText.textContent = '⚠ 후방 미기록 · GPS/비콘 없음';
+          rearBadgeText.setAttribute('fill', '#FCA5A5');
+        }
+        if (wave1) wave1.setAttribute('opacity', '0.08');
+        if (wave2) wave2.setAttribute('opacity', '0.05');
+        chip.textContent = 'MODE 02 · 기존 단일 바디캠의 한계';
+        title.textContent = '후방 사각지대 노출은 물론, GPS 조난 발신·고음압 비프음·내열 방호까지 부재';
+        desc.textContent = '기존 단일 바디캠은 정면 120~130°만 녹화되어 등 뒤 중장비 협착·후방 피습을 전혀 기록하지 못합니다. 또한 매몰 시 구조를 부르는 GPS 조난 비콘과 95dB 경고 비프음이 없으며, 45°C 전후 고온에서 쉽게 꺼지고 일반 MP4 저장으로 영상 임의 삭제 위험이 있습니다.';
+        specAngle.textContent = '전방 단일 130° (후방 0%)';
+        specGps.textContent = 'GPS·매몰 조난 비콘 없음';
+        specGps.className = 'text-xs sm:text-sm font-extrabold text-[#B91C1C] mt-0.5';
+        specBeep.textContent = '구조 경고 비프음 없음';
+        specBeep.className = 'text-xs sm:text-sm font-extrabold text-[#B91C1C] mt-0.5';
+        specSec.textContent = '45°C 셧다운 · 일반 MP4';
+        specSec.className = 'text-xs sm:text-sm font-extrabold text-[#B91C1C] mt-0.5';
+      } else {
+        nightBtn.className = 'px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-[#D97757] text-white transition';
+        if (rearCone) rearCone.style.display = 'block';
+        if (rearBadgeBg) rearBadgeBg.setAttribute('stroke', '#FDBA74');
+        if (rearBadgeText) {
+          rearBadgeText.textContent = '300~500m 식별 + 95dB 경보';
+          rearBadgeText.setAttribute('fill', '#FFFFFF');
+        }
+        if (wave1) wave1.setAttribute('opacity', '0.85');
+        if (wave2) wave2.setAttribute('opacity', '0.65');
+        chip.textContent = 'MODE 03 · 야간 · 터널 · 화재 연기 500m 시인성';
+        title.textContent = '칠흑 같은 야간·터널·연기 속에서도 300~500m 원거리 식별 & 95dB 경고음';
+        desc.textContent = 'IRON PRO의 레드·블루 경광바와 IRON STANDARD의 화이트 경광바, 그리고 IRON BEACON의 스트로보·95dB 경고 비프음이 동시에 작동해 시야가 차단된 터널·화재 연기·야간 현장에서 대원 위치를 즉시 알립니다.';
+        specAngle.textContent = '전·후방 320° + 야간 IR';
+        specGps.textContent = '실시간 GPS + 120H 비콘';
+        specGps.className = 'text-xs sm:text-sm font-extrabold text-[#D97757] mt-0.5';
+        specBeep.textContent = '95~100dB 비상 부저 발신';
+        specBeep.className = 'text-xs sm:text-sm font-extrabold text-[#141413] mt-0.5';
+        specSec.textContent = '500m 경광 · IP68 방수';
+        specSec.className = 'text-xs sm:text-sm font-extrabold text-[#141413] mt-0.5';
+      }
+    }
+
+    function setProColor(color) {
+      currentProColor = color === 'tan' ? 'tan' : 'black';
+      const isTan = currentProColor === 'tan';
+
+      document.querySelectorAll('.pro-color-btn').forEach((btn) => {
+        const btnColor = btn.getAttribute('data-pro-color');
+        if (btnColor === currentProColor) {
+          btn.className = isTan
+            ? 'pro-color-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#A1886B] text-white transition flex items-center gap-1.5'
+            : 'pro-color-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#141413] text-white transition flex items-center gap-1.5';
+        } else {
+          btn.className = 'pro-color-btn px-3 py-1.5 rounded-lg text-xs font-extrabold text-[#575652] hover:text-[#141413] transition flex items-center gap-1.5';
+        }
+      });
+
+      const imgSrc = isTan ? 'iron-pro-tan.jpg' : 'iron-pro-black.jpg';
+
+      ['homeProProductImg', 'seriesProProductImg'].forEach((id) => {
+        const img = document.getElementById(id);
+        if (img) {
+          img.src = imgSrc;
+        }
+      });
+
+      const homeStatus = document.getElementById('homeColorStatusText');
+      if (homeStatus) {
+        homeStatus.textContent = isTan
+          ? '선택 컬러: DESERT TAN (#A1886B)'
+          : '선택 컬러: TACTICAL BLACK (#1F242D)';
+      }
+      const homeBadge = document.getElementById('homeProImgBadge');
+      if (homeBadge) {
+        homeBadge.textContent = isTan
+          ? 'IRON PRO · DESERT TAN'
+          : 'IRON PRO · TACTICAL BLACK';
+      }
+      const seriesLabel = document.getElementById('seriesProFinishLabel');
+      if (seriesLabel) {
+        seriesLabel.textContent = isTan
+          ? 'ACTIVE FINISH: DESERT TAN (#A1886B)'
+          : 'ACTIVE FINISH: TACTICAL BLACK (#1F242D)';
+      }
+    }
+
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-view').forEach((sec) => {
+        sec.classList.remove('active');
+      });
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const isMatch = btn.getAttribute('data-page') === pageId;
+        if (isMatch) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileNavDrawer');
+      if (drawer) {
+        drawer.classList.toggle('hidden');
+      }
+    }
+
+    function closeMobileMenu() {
+      const drawer = document.getElementById('mobileNavDrawer');
+      if (drawer) {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function switchSeriesTab(tab) {
+      document.querySelectorAll('.subtab-btn').forEach((btn) => {
+        if (btn.getAttribute('data-series-tab') === tab) {
+          btn.classList.add('active');
+          btn.classList.remove('bg-white', 'text-[#141413]');
+        } else {
+          btn.classList.remove('active');
+          btn.classList.add('bg-white', 'text-[#141413]');
+        }
+      });
+
+      const modelsGrid = document.getElementById('series-models-grid');
+      const proCard = document.getElementById('series-pro-card');
+      const stdCard = document.getElementById('series-std-card');
+      const beaconSec = document.getElementById('series-beacon-section');
+
+      if (tab === 'all') {
+        if (modelsGrid) modelsGrid.style.display = 'grid';
+        if (proCard) proCard.style.display = 'block';
+        if (stdCard) stdCard.style.display = 'block';
+        if (beaconSec) beaconSec.style.display = 'block';
+      } else if (tab === 'pro') {
+        if (modelsGrid) modelsGrid.style.display = 'grid';
+        if (proCard) proCard.style.display = 'block';
+        if (stdCard) stdCard.style.display = 'none';
+        if (beaconSec) beaconSec.style.display = 'none';
+      } else if (tab === 'std') {
+        if (modelsGrid) modelsGrid.style.display = 'grid';
+        if (proCard) proCard.style.display = 'none';
+        if (stdCard) stdCard.style.display = 'block';
+        if (beaconSec) beaconSec.style.display = 'none';
+      } else if (tab === 'beacon') {
+        if (modelsGrid) modelsGrid.style.display = 'none';
+        if (beaconSec) beaconSec.style.display = 'block';
+      }
+    }
+
+    function playBeaconAlarm(type) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const statusEl = document.getElementById('beaconAudioStatus');
+
+        // 95~100dB 고음압 피에조 부저의 단단한 음압감을 구현하기 위한 컴프레서 + 마스터 게인
+        const compressor = ctx.createDynamicsCompressor();
+        compressor.threshold.setValueAtTime(-14, ctx.currentTime);
+        compressor.knee.setValueAtTime(10, ctx.currentTime);
+        compressor.ratio.setValueAtTime(12, ctx.currentTime);
+        compressor.attack.setValueAtTime(0.002, ctx.currentTime);
+        compressor.release.setValueAtTime(0.08, ctx.currentTime);
+
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.45, ctx.currentTime);
+        compressor.connect(masterGain);
+        masterGain.connect(ctx.destination);
+
+        function triggerPiezoBurst(startTime, duration, freqStart, freqEnd) {
+          // 피에조 부저 특유의 날카로운 배음(2.6~3.4kHz + 하모닉) 생성
+          const oscMain = ctx.createOscillator();
+          const oscHarmonic = ctx.createOscillator();
+          const gainNode = ctx.createGain();
+
+          oscMain.type = 'sawtooth';
+          oscHarmonic.type = 'square';
+
+          oscMain.frequency.setValueAtTime(freqStart, startTime);
+          oscHarmonic.frequency.setValueAtTime(freqStart * 1.25, startTime);
+
+          if (freqEnd && freqEnd !== freqStart) {
+            oscMain.frequency.exponentialRampToValueAtTime(freqEnd, startTime + duration);
+            oscHarmonic.frequency.exponentialRampToValueAtTime(freqEnd * 1.25, startTime + duration);
+          }
+
+          gainNode.gain.setValueAtTime(0.001, startTime);
+          gainNode.gain.linearRampToValueAtTime(0.95, startTime + 0.008);
+          gainNode.gain.setValueAtTime(0.9, startTime + duration - 0.015);
+          gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+          oscMain.connect(gainNode);
+          oscHarmonic.connect(gainNode);
+          gainNode.connect(compressor);
+
+          oscMain.start(startTime);
+          oscHarmonic.start(startTime);
+          oscMain.stop(startTime + duration);
+          oscHarmonic.stop(startTime + duration);
+        }
+
+        const now = ctx.currentTime + 0.03;
+
+        if (type === 'sos') {
+          // 🚨 조난 · 맨다운 경보: 국제 구조 모스 SOS (··· --- ···) 2.7kHz -> 3.3kHz 고음압 피에조 사이렌
+          if (statusEl) {
+            statusEl.textContent = '🔊 [조난 · 맨다운 경보 재생 중] 구조대 위치 탐색용 SOS (··· --- ···) 고음압 피에조 사이렌';
+            statusEl.className = 'text-[11px] font-extrabold text-[#141413]';
+          }
+          const pattern = [
+            { t: 0.00, d: 0.11, f1: 2750, f2: 3250 },
+            { t: 0.17, d: 0.11, f1: 2750, f2: 3250 },
+            { t: 0.34, d: 0.11, f1: 2750, f2: 3250 },
+            { t: 0.56, d: 0.30, f1: 2650, f2: 3400 },
+            { t: 0.94, d: 0.30, f1: 2650, f2: 3400 },
+            { t: 1.32, d: 0.30, f1: 2650, f2: 3400 },
+            { t: 1.72, d: 0.11, f1: 2750, f2: 3250 },
+            { t: 1.89, d: 0.11, f1: 2750, f2: 3250 },
+            { t: 2.06, d: 0.11, f1: 2750, f2: 3250 }
+          ];
+          pattern.forEach((p) => triggerPiezoBurst(now + p.t, p.d, p.f1, p.f2));
+        } else {
+          // ☣️ 유해가스 · 산소결핍 경보: 즉각 대피용 2연타 하이-로우(삐-뽀! 삐-뽀!) 급박 사이렌
+          if (statusEl) {
+            statusEl.textContent = '🔊 [유해가스 · 산소결핍 경보 재생 중] 밀폐공간 즉각 대피용 2연타 하이-로우(Hi-Lo) 사이렌';
+            statusEl.className = 'text-[11px] font-extrabold text-[#D97757]';
+          }
+          for (let cycle = 0; cycle < 4; cycle++) {
+            const base = cycle * 0.44;
+            triggerPiezoBurst(now + base, 0.18, 3350, 3150);        // High 삐-
+            triggerPiezoBurst(now + base + 0.19, 0.20, 2350, 2150); // Low 뽀!
+          }
+        }
+      } catch (e) {}
+    }
+
+    function setCalcModel(model) {
+      currentCalcModel = model;
+      ['Std', 'Pro', 'Beacon'].forEach((m) => {
+        const el = document.getElementById(`calcModel${m}`);
+        if (!el) return;
+        const isSelected = m.toUpperCase() === model;
+        el.className = isSelected
+          ? 'py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-[#D97757] text-white'
+          : 'py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-[#FAF9F6] text-[#141413] border border-[#D4CFC5]';
+      });
+      updateCalculator();
+    }
+
+    function formatManWon(wonValue) {
+      const man = wonValue / 10000;
+      return `${man.toLocaleString('ko-KR', { maximumFractionDigits: 1 })}만 원`;
+    }
+
+    function updateCalculator() {
+      const qty = parseInt(document.getElementById('calcQtyRange')?.value || '20', 10);
+      const years = parseInt(document.getElementById('calcYearsSelect')?.value || '5', 10);
+      document.getElementById('calcQtyLabel').textContent = currentCalcModel === 'BEACON' ? `${qty} 개` : `${qty} 세트`;
+
+      if (currentCalcModel === 'BEACON') {
+        const total = 299000 * qty;
+        document.getElementById('resLumpBase').textContent = formatManWon(total);
+        document.getElementById('resLumpDesc').textContent = `IRON BEACON 단품 299,000원 × ${qty}개 (일시불 전용)`;
+        document.getElementById('resRentalMonthly').textContent = '단발성 일시불 품목';
+        document.getElementById('resRentalMonthlyDesc').textContent = '브리프케이스 세트 구매·렌탈 시 1대 기본 무상 포함';
+        return;
+      }
+
+      const lumpUnit = currentCalcModel === 'STD' ? 1500000 : 1700000;
+      const rentalRates = {
+        STD: { 2: 75900, 3: 65900, 4: 55900, 5: 45900 },
+        PRO: { 2: 85900, 3: 75900, 4: 65900, 5: 55900 }
+      };
+      const monthlyUnit = rentalRates[currentCalcModel][years];
+      document.getElementById('resLumpBase').textContent = formatManWon(lumpUnit * qty);
+      document.getElementById('resLumpDesc').textContent = `${currentCalcModel} ${(lumpUnit / 10000).toFixed(0)}만 원 × ${qty}세트 (BEACON 포함)`;
+      document.getElementById('resRentalMonthly').textContent = `${(monthlyUnit * qty).toLocaleString('ko-KR')}원 /월`;
+      document.getElementById('resRentalMonthlyDesc').textContent = `${years}년 약정 · 대당 월 ${monthlyUnit.toLocaleString('ko-KR')}원 × ${qty}세트 (BEACON 포함)`;
+    }
+
+    function setDiagPage(pageNum) {
+      currentDiagPage = pageNum;
+      [1, 2, 3].forEach((p) => {
+        const btn = document.getElementById(`diagPageBtn${p}`);
+        if (btn) {
+          btn.className = p === pageNum
+            ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#141413] text-white'
+            : 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#F3F1EC] text-[#141413]';
+        }
+      });
+      renderDiag16Grid();
+    }
+
+    function renderDiag16Grid() {
+      const grid = document.getElementById('diag16Grid');
+      if (!grid) return;
+      const start = (currentDiagPage - 1) * 16 + 1;
+      let html = '';
+      for (let i = start; i < start + 16; i++) {
+        const serial = `VLR-${String(i).padStart(3, '0')}`;
+        const ok = !!checkedUnits[serial];
+        html += `
+          <button type="button" onclick="toggleUnitCheck('${serial}')" class="p-3 rounded-xl border text-center transition ${ok ? 'bg-[#FDF4F0] border-[#D97757] text-[#D97757]' : 'bg-[#FAF9F6] border-[#E5E2DC] text-[#141413]'}">
+            <p class="text-xs font-extrabold">${serial}</p>
+            <p class="text-[11px] font-bold mt-1">${ok ? '✓ 정상' : '점검 대기'}</p>
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function toggleUnitCheck(serial) {
+      checkedUnits[serial] = !checkedUnits[serial];
+      renderDiag16Grid();
+    }
+
+    function selectAllCurrent16() {
+      const start = (currentDiagPage - 1) * 16 + 1;
+      for (let i = start; i < start + 16; i++) {
+        checkedUnits[`VLR-${String(i).padStart(3, '0')}`] = true;
+      }
+      renderDiag16Grid();
+    }
+
+    function sendBatchReport() {
+      const email = document.getElementById('diagManagerEmail').value.trim();
+      const count = Object.values(checkedUnits).filter(Boolean).length;
+      if (!email) {
+        document.getElementById('diagReportStatus').textContent = '담당자 이메일 주소를 입력해 주세요.';
+        return;
+      }
+      document.getElementById('diagReportStatus').textContent = `✓ 총 ${count}대 장비 5대 무결성 점검 완료 레포트가 [${email}] 및 본사(vallor@vallor.kr)로 발송되었습니다.`;
+    }
+
+    function submitInquiryForm(event) {
+      event.preventDefault();
+      const org = document.getElementById('inqOrg').value.trim();
+      document.getElementById('inqDoneMsg').textContent = `✓ [${org}] 공식 도입 문의가 접수되었습니다. 담당자가 확인 후 신속히 연락드리겠습니다.`;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      startEntranceIntro();
+      setProColor('black');
+      updateCalculator();
+      renderDiag16Grid();
+
+      // 동일 폴더 내 이미지 확장자(.jpg / .jpg.jpg / .jpeg / .png / 대문자) 자동 탐지 폴백
+      document.querySelectorAll('img').forEach((img) => {
+        const origSrc = img.getAttribute('src');
+        if (!origSrc || origSrc.startsWith('http')) return;
+        const baseName = origSrc.replace(/\.(jpg|jpeg|png)$/i, '');
+        const exts = ['.jpg', '.jpg.jpg', '.jpeg', '.jpeg.jpg', '.png', '.JPG', '.JPEG', '.PNG'];
+        let tryIdx = 0;
+
+        img.onerror = function () {
+          tryIdx++;
+          if (tryIdx < exts.length) {
+            img.src = baseName + exts[tryIdx];
+          } else {
+            img.onerror = null;
+          }
+        };
+      });
+    });
+  </script>
+</body>
+</html>
