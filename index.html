@@ -836,7 +836,7 @@
             <h2 class="text-lg sm:text-2xl font-extrabold text-[#141413]">후면부 (REAR) · 등판 X자 중앙 도킹</h2>
             <div class="rounded-xl bg-[#F3F1EC] border border-[#E5E2DC] p-3">
               <img
-                src="haress.jpg"
+                src="harness.jpg"
                 alt="후면부 하네스"
                 class="w-full h-auto rounded-lg"
               />
@@ -1763,12 +1763,15 @@
       const setupCandidates = (src) => {
         if (!src || src.startsWith('http')) return;
         const baseName = src.replace(/\.(jpg|jpeg|png)$/i, '');
+        const baseNames = baseName === 'haress' ? ['haress', 'harness'] : [baseName];
         const prefixes = ['', 'vallor/'];
         const exts = ['.jpg', '.jpg.jpg', '.jpg.jpeg', '.jpeg', '.jpeg.jpg', '.png', '.JPG', '.JPEG', '.PNG'];
         const candidates = [];
         prefixes.forEach((p) => {
-          exts.forEach((ext) => {
-            candidates.push(p + baseName + ext);
+          baseNames.forEach((b) => {
+            exts.forEach((ext) => {
+              candidates.push(p + b + ext);
+            });
           });
         });
 
